@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import Button from "./Button";
@@ -7,6 +8,7 @@ import logo from "../assets/logo.svg";
 const navigation = [
     { label: "Home", to: "/" },
     { label: "Services", to: "/services" },
+    { label: "Projects", to: "/projects" },
     { label: "About", to: "/about" },
     { label: "Contact", to: "/contact" },
 ];
@@ -45,21 +47,26 @@ function Navbar() {
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 8);
         onScroll();
+
         window.addEventListener("scroll", onScroll, { passive: true });
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
 
     useEffect(() => {
         if (!isOpen) return;
+
         const onKeyDown = (event) => {
             if (event.key === "Escape") setIsOpen(false);
         };
+
         window.addEventListener("keydown", onKeyDown);
         return () => window.removeEventListener("keydown", onKeyDown);
     }, [isOpen]);
+
     useEffect(() => {
         setIsOpen(false);
     }, [pathname]);
+
     return (
         <header
             className={`sticky top-0 z-40 bg-background-500 transition-shadow duration-300 ${
@@ -113,6 +120,7 @@ function Navbar() {
                             onClick={() => setIsOpen(false)}
                         />
                     ))}
+
                     <Button
                         to="/contact"
                         onClick={() => setIsOpen(false)}

@@ -1,10 +1,25 @@
+import ContactForm from "../components/ContactForm";
+import ContactInfo from "../components/ContactInfo";
+import Container from "../components/Container";
+import PageHero from "../components/PageHero";
+import usePageTitle from "../hooks/usePageTitle";
+
 function Contact() {
-  return (
-    <main className="mx-auto max-w-6xl px-6 py-16">
-      <h1 className="text-4xl font-bold text-slate-950">Contact Us</h1>
-      <p className="mt-4 text-lg text-slate-600">Start a conversation about your next software project.</p>
-    </main>
-  )
+    usePageTitle("Contact");
+    return (
+        <>
+            <PageHero
+                title="Contact us"
+                text="Tell us about your project. We reply the same day."
+            />
+            <section className="bg-background-500 pb-12 md:pb-20">
+                <Container className="grid gap-6 md:grid-cols-[17fr_10fr] md:gap-10">
+                    <ContactForm />
+                    <ContactInfo />
+                </Container>
+            </section>
+        </>
+    );
 }
 
-export default Contact
+export default Contact;
